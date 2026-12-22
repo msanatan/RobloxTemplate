@@ -1,0 +1,31 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Place to publish to
+        type: choice
+        options: [dev, prod]
+        default: dev
+
+concurrency:
+  group: publish-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Lets prod require approval through a GitHub environment protection rule.
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: CompeyDev/setup-rokit@v0.2.2
+      - run: lute run publish --target ${{ inputs.target }}
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          ROBLOX_TEST_UNIVERSE_ID: ${{ vars.ROBLOX_TEST_UNIVERSE_ID }}
+          ROBLOX_TEST_PLACE_ID: ${{ vars.ROBLOX_TEST_PLACE_ID }}
+          ROBLOX_DEV_PLACE_ID: ${{ vars.ROBLOX_DEV_PLACE_ID }}
+          ROBLOX_PROD_PLACE_ID: ${{ vars.ROBLOX_PROD_PLACE_ID }}

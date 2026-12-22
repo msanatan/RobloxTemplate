@@ -1,0 +1,10 @@
+# Toolchain managed by Rokit (https://github.com/rojo-rbx/rokit). Run `rokit install` after cloning.
+
+[tools]
+rojo = "rojo-rbx/rojo@7.8.1"
+wally = "UpliftGames/wally@0.4.0-alpha.1"
+stylua = "JohnnyMorganz/StyLua@2.7.0"
+lute = "luau-lang/lute@1.0.1-nightly.20261219"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.71.0"
+wally-package-types = "JohnnyMorganz/wally-package-types@1.7.0"
+rocale-cli = "Roblox/rocale-cli@0.1.3"
