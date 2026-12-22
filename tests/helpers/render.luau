@@ -1,10 +1,9 @@
 -- Renders a component into a detached Folder for UI tests. react-lua's createElement and render() types
 -- don't accept plain function components under the new type solver, so the casts live here and tests get a
 -- typed API that works under either solver.
-const ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-const React = require(ReplicatedStorage.Packages.React)
-const ReactRoblox = require(ReplicatedStorage.Packages.ReactRoblox)
+const React = require("@Packages/React")
+const ReactRoblox = require("@Packages/ReactRoblox")
 
 const createElement = (React.createElement :: unknown) :: (component: unknown, props: unknown) -> React.Node
 

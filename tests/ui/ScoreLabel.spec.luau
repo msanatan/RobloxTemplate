@@ -1,9 +1,6 @@
-const ServerStorage = game:GetService("ServerStorage")
-const StarterPlayer = game:GetService("StarterPlayer")
-
-const JestGlobals = require(ServerStorage.DevPackages.JestGlobals)
-const ScoreLabel = require(StarterPlayer.StarterPlayerScripts.Client.ui.ScoreLabel)
-const render = require(script.Parent.Parent.helpers.render)
+const JestGlobals = require("@DevPackages/JestGlobals")
+const ScoreLabel = require("@Client/ui/ScoreLabel")
+const render = require("@Tests/helpers/render")
 
 const beforeEach = JestGlobals.beforeEach
 const afterEach = JestGlobals.afterEach

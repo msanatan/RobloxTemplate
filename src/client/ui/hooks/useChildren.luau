@@ -1,6 +1,4 @@
-const ReplicatedStorage = game:GetService("ReplicatedStorage")
-
-const React = require(ReplicatedStorage.Packages.React)
+const React = require("@Packages/React")
 
 -- The instance's current children, kept up to date as they come and go.
 const function useChildren(instance: Instance): { Instance }

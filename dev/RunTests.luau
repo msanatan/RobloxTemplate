@@ -3,7 +3,7 @@
 -- state.
 const ServerStorage = game:GetService("ServerStorage")
 
-const Jest = require(ServerStorage.DevPackages.Jest)
+const Jest = require("@DevPackages/Jest")
 
 return function(): boolean
 	const root = ServerStorage.Tests

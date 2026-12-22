@@ -3,6 +3,7 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
+      ".config": { "$path": "dev/aliases.luau" },
       "Shared": {
         "$path": "src/shared"
       },
@@ -11,18 +12,21 @@
       }
     },
     "ServerScriptService": {
+      ".config": { "$path": "dev/aliases.luau" },
       "Server": {
         "$path": "src/server"
       }
     },
     "StarterPlayer": {
       "StarterPlayerScripts": {
+        ".config": { "$path": "dev/aliases.luau" },
         "Client": {
           "$path": "src/client"
         }
       }
     },
     "ServerStorage": {
+      ".config": { "$path": "dev/aliases.luau" },
       "DevPackages": {
         "$path": "DevPackages"
       },

@@ -1,8 +1,5 @@
-const ReplicatedStorage = game:GetService("ReplicatedStorage")
-const ServerStorage = game:GetService("ServerStorage")
-
-const JestGlobals = require(ServerStorage.DevPackages.JestGlobals)
-const State = require(ReplicatedStorage.Shared.State)
+const JestGlobals = require("@DevPackages/JestGlobals")
+const State = require("@Shared/State")
 
 const describe = JestGlobals.describe
 const expect = JestGlobals.expect

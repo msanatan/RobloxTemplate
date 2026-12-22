@@ -1,6 +1,4 @@
-const ReplicatedStorage = game:GetService("ReplicatedStorage")
-
-const React = require(ReplicatedStorage.Packages.React)
+const React = require("@Packages/React")
 
 export type Props = {
 	score: number,

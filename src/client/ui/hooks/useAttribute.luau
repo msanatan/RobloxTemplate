@@ -1,7 +1,5 @@
-const ReplicatedStorage = game:GetService("ReplicatedStorage")
-
-const React = require(ReplicatedStorage.Packages.React)
-const State = require(ReplicatedStorage.Shared.State)
+const React = require("@Packages/React")
+const State = require("@Shared/State")
 
 -- The current value of a replicated attribute, typed by its State definition.
 const function useAttribute<T>(instance: Instance, attribute: State.Attribute<T>): T

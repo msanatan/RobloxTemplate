@@ -1,6 +1,4 @@
-const ReplicatedStorage = game:GetService("ReplicatedStorage")
-
-const React = require(ReplicatedStorage.Packages.React)
+const React = require("@Packages/React")
 
 -- The connection follows the signal, while the callback always sees the latest props and state.
 const function useSignal<T...>(signal: RBXScriptSignal<T...>, callback: (T...) -> ())
