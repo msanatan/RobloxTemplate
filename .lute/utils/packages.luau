@@ -1,14 +1,17 @@
 const fs = require("@std/fs")
 const run = require("./run")
 
--- Rojo maps Packages/ and DevPackages/ into the place, so they have to exist before building.
 return function()
 	if fs.exists("Packages") and fs.exists("DevPackages") then
 		return
 	end
 	run({ "wally", "install" })
-	-- Wally's link modules only forward values, so this re-exports each package's types too
-	-- (e.g. ReactRoblox.RootType).
+	--[[
+		Packages/ReactRoblox.lua and the other top-level files are Wally link modules that only
+		`return require(...)` the real package. Exported types don't pass through a plain require, so
+		types like ReactRoblox.RootType would be unknown. wally-package-types adds `export type` lines to
+		each link module, using the sourcemap to find the package it points to.
+	]]
 	run({ "rojo", "sourcemap", "default.project.json", "--output", "sourcemap.json" })
 	run({ "wally-package-types", "--sourcemap", "sourcemap.json", "Packages", "DevPackages" })
 end

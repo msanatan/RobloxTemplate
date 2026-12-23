@@ -1,6 +1,7 @@
--- Renders a component into a detached Folder for UI tests. react-lua's createElement and render() types
--- don't accept plain function components under the new type solver, so the casts live here and tests get a
--- typed API that works under either solver.
+--[[
+	react-luau's createElement and render() types reject function components under the new type solver,
+	so the casts are contained here.
+]]
 
 const React = require("@Packages/React")
 const ReactRoblox = require("@Packages/ReactRoblox")

@@ -1,5 +1,3 @@
--- Connects the UI to the live game. Components below it take plain props, so tests can render them
--- without a running game.
 const Players = game:GetService("Players")
 
 const React = require("@Packages/React")

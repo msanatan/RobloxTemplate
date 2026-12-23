@@ -1,6 +1,5 @@
 const React = require("@Packages/React")
 
--- The instance's current children, kept up to date as they come and go.
 const function useChildren(instance: Instance): { Instance }
 	const children, setChildren = React.useState(instance:GetChildren())
 	React.useEffect(function()

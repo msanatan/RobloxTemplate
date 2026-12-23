@@ -2,8 +2,6 @@ const fs = require("@std/fs")
 const process = require("@std/process")
 const fail = require("./fail")
 
--- The process environment, with values from a local .env file filling any gaps. Variables already set
--- (e.g. CI secrets) win over the file.
 const function load(): { [string]: string }
 	const env = table.clone(process.env)
 	if fs.exists(".env") then

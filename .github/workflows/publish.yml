@@ -25,7 +25,6 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Lets prod require approval through a GitHub environment protection rule.
     environment: ${{ inputs.target }}
     steps:
       - uses: actions/checkout@v7

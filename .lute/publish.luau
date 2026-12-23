@@ -1,5 +1,3 @@
--- Checks, tests, then builds and publishes the place:
--- `lute run publish --target dev|prod [--restart [--bleed-off <minutes>]]`.
 const net = require("@std/net")
 const process = require("@std/process")
 const env = require("./utils/env")
@@ -35,7 +33,6 @@ end
 
 const apiKey = env.required("ROBLOX_API_KEY")
 const placeId = env.required(variables.place)
--- Read before publishing so a missing variable doesn't stop the script after the upload.
 const universeId = if restart then env.required(variables.universe) else nil
 
 run({ "lute", "run", "check" })
@@ -53,8 +50,6 @@ run({
 }, { secrets = { apiKey } })
 
 if universeId then
-	-- Running servers keep the version they started with, so restart the outdated ones. closeAllVersions
-	-- stays false so servers that already run the new version are left alone.
 	const body = if bleedOff
 		then `\{"placeIds":[{placeId}],"bleedOffServers":true,"bleedOffDurationMinutes":{bleedOff}}`
 		else `\{"placeIds":[{placeId}]}`

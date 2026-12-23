@@ -3,7 +3,6 @@ const fail = require("./fail")
 
 export type Options = {
 	env: { [string]: string }?,
-	-- Values to mask in the echoed command, such as an API key passed as a flag.
 	secrets: { string }?,
 }
 
@@ -21,7 +20,6 @@ const function display(cmd: { string }, secrets: { string }): string
 	return shown
 end
 
--- Runs a command with its output streamed to the terminal, erroring if it fails.
 return function(cmd: { string }, options: Options?)
 	const env = options and options.env
 	const secrets = options and options.secrets or {}

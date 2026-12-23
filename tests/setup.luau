@@ -1,6 +1,8 @@
--- Runs before each test file. React reads these flags from its own ReactGlobals module when it loads, so
--- setting them on _G from the runner doesn't reach it. act(), which the UI tests rely on, needs the mock
--- scheduler.
+--[[
+	__DEV__ and __ROACT_17_MOCK_SCHEDULER__ are React's own settings, not Roblox FFlags. React reads them
+	from the ReactGlobals package, so assigning globals like _G.__DEV__ has no effect. act() only works with
+	the mock scheduler on, and __DEV__ turns on React's development checks and warnings.
+]]
 
 const ReactGlobals = require("@Packages/ReactGlobals")
 

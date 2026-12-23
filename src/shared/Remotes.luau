@@ -1,19 +1,14 @@
--- Every RemoteEvent, with its payload declared once so the firing side and the handling side are
--- checked against the same types. Lasting state belongs in State instead, where late joiners can read it.
 const ReplicatedStorage = game:GetService("ReplicatedStorage")
 const RunService = game:GetService("RunService")
 
 export type ToClient<T...> = {
 	fire: (player: Player, T...) -> (),
 	fireAll: (T...) -> (),
-	-- Client only.
 	event: () -> RBXScriptSignal<T...>,
 }
 
 export type ToServer<T...> = {
-	-- Client only.
 	fire: (T...) -> (),
-	-- Server only. Payloads that fail validation are dropped.
 	connect: (handler: (player: Player, T...) -> ()) -> RBXScriptConnection,
 }
 
@@ -57,7 +52,6 @@ const function toClient<T...>(name: string): ToClient<T...>
 	}
 end
 
--- Clients can send anything, so `validate` checks the raw arguments before the handler sees them.
 const function toServer<T...>(name: string, validate: (...unknown) -> boolean): ToServer<T...>
 	assert(table.find(NAMES, name), "Remote missing from NAMES")
 	return {

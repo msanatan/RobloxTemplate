@@ -1,7 +1,6 @@
 const React = require("@Packages/React")
 const State = require("@Shared/State")
 
--- The current value of a replicated attribute, typed by its State definition.
 const function useAttribute<T>(instance: Instance, attribute: State.Attribute<T>): T
 	const value, setValue = React.useState(attribute.get(instance))
 	React.useEffect(function()

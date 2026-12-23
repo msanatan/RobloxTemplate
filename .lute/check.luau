@@ -1,16 +1,17 @@
--- Format check, lint, type check and build. Run before committing; CI runs it on every push.
 const fs = require("@std/fs")
 const net = require("@std/net")
 const ensurePackages = require("./utils/packages")
 const fail = require("./utils/fail")
 const run = require("./utils/run")
 
--- dev/cloud-tests.luau is left out: rocale-cli runs it outside the Rojo tree, so its require can't be resolved.
+--[[
+	luau-lsp type checks these paths against the Rojo sourcemap. dev/cloud-tests.luau is left out because
+	it isn't in default.project.json: rocale-cli runs it on its own after uploading the place. Without a place in the
+	sourcemap, luau-lsp can't resolve its require of ServerStorage.RunTests and reports an error.
+]]
 const ANALYZED = { "src", "tests", "dev/RunTests.luau" }
 const DEFINITIONS = "globalTypes.d.luau"
 
--- Roblox API types for luau-lsp, matching the luau-lsp version pinned in rokit.toml. Cached locally
--- and refreshed when that version changes.
 const function fetchDefinitions()
 	const version = string.match(fs.readFileToString("rokit.toml"), 'luau%-lsp = "[^@]+@([^"]+)"')
 	assert(version, "Could not find the luau-lsp version in rokit.toml")

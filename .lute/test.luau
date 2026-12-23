@@ -1,5 +1,3 @@
--- Runs the Jest suite in Open Cloud: rocale-cli builds the place, uploads it to the test place without
--- publishing, and runs dev/cloud-tests.luau there.
 const env = require("./utils/env")
 const ensurePackages = require("./utils/packages")
 const run = require("./utils/run")
