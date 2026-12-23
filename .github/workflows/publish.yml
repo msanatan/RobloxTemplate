@@ -8,6 +8,14 @@ on:
         type: choice
         options: [dev, prod]
         default: dev
+      restart:
+        description: Restart servers running an older version after publishing
+        type: boolean
+        default: true
+      bleed_off_minutes:
+        description: Minutes to let players leave before restarting (0 restarts now, up to 60)
+        type: number
+        default: 0
 
 concurrency:
   group: publish-${{ inputs.target }}
@@ -22,10 +30,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: CompeyDev/setup-rokit@v0.2.2
-      - run: lute run publish --target ${{ inputs.target }}
+      - run: lute run publish --target "$TARGET" $RESTART_ARGS
         env:
+          TARGET: ${{ inputs.target }}
+          RESTART_ARGS: >-
+            ${{ inputs.restart && '--restart' || '' }}
+            ${{ inputs.restart && inputs.bleed_off_minutes > 0 && format('--bleed-off {0}', inputs.bleed_off_minutes) || '' }}
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
           ROBLOX_TEST_UNIVERSE_ID: ${{ vars.ROBLOX_TEST_UNIVERSE_ID }}
           ROBLOX_TEST_PLACE_ID: ${{ vars.ROBLOX_TEST_PLACE_ID }}
           ROBLOX_DEV_PLACE_ID: ${{ vars.ROBLOX_DEV_PLACE_ID }}
           ROBLOX_PROD_PLACE_ID: ${{ vars.ROBLOX_PROD_PLACE_ID }}
+          ROBLOX_DEV_UNIVERSE_ID: ${{ vars.ROBLOX_DEV_UNIVERSE_ID }}
+          ROBLOX_PROD_UNIVERSE_ID: ${{ vars.ROBLOX_PROD_UNIVERSE_ID }}

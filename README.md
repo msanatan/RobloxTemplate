@@ -25,6 +25,7 @@ then an API key owned by your user (not a group) with:
 
 - `universe-places:write` and `luau-execution-sessions:write` on the test place
 - `universe:publish` on the dev and prod places
+- `universe:write` on the dev and prod experiences, for `--restart`
 
 Copy `.env.example` to `.env` and fill it in, then:
 
@@ -35,11 +36,19 @@ lute run publish --target dev
 
 `publish` runs the check and the tests before uploading.
 
+Running servers keep the version they started with, and new players can still be matched into them. Add
+`--restart` to restart servers that run an older version once the upload finishes, so everyone moves to the new one.
+Servers already on the new version are left alone. `--bleed-off <minutes>` (1 to 60) stops matchmaking into the old
+servers and gives players that long to leave before they close. Restarting needs `universe:write` on the
+experience and the `ROBLOX_DEV_UNIVERSE_ID` or `ROBLOX_PROD_UNIVERSE_ID` variable. A scheduled restart fires
+`DataModel.ServerRestartScheduled` on affected servers, which the game can use to warn players.
+
 ## CI
 
 - **Check** runs on every push and pull request.
 - **Test** and **Publish** are started by hand from the Actions tab. Set the `ROBLOX_API_KEY` secret and the
-  place ID variables from `.env.example` in the repository settings. To require approval before publishing
+  place and universe ID variables from `.env.example` in the repository settings. Publish restarts outdated
+  servers by default; untick **restart** to skip it, or set **bleed_off_minutes** to delay it. To require approval before publishing
   to prod, add a protection rule to the `prod` environment.
 
 ## Module imports

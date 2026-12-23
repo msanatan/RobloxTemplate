@@ -7,7 +7,7 @@
 - `stylua src tests dev .lute`: format
 - `lute lint --auto-fix src tests dev .lute`: apply lint fixes
 - `lute run test`: run the Jest suite in Open Cloud (needs `.env`, see `.env.example`)
-- `lute run publish --target dev|prod`: check, test, then publish the built place
+- `lute run publish --target dev|prod [--restart [--bleed-off <minutes>]]`: check, test, publish the built place, then optionally restart servers running an older version
 
 ## Testing
 
