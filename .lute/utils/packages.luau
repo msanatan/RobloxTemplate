@@ -1,8 +1,9 @@
 const fs = require("@std/fs")
 const run = require("./run")
 
-return function()
-	if fs.exists("Packages") and fs.exists("DevPackages") then
+return function(options: { force: boolean }?)
+	const force = options ~= nil and options.force
+	if not force and fs.exists("Packages") and fs.exists("DevPackages") then
 		return
 	end
 	run({ "wally", "install" })

@@ -4,6 +4,7 @@ const fail = require("./fail")
 export type Options = {
 	env: { [string]: string }?,
 	secrets: { string }?,
+	failureHint: string?,
 }
 
 const function display(cmd: { string }, secrets: { string }): string
@@ -26,6 +27,7 @@ return function(cmd: { string }, options: Options?)
 	print(`> {display(cmd, secrets)}`)
 	const result = process.run(cmd, { stdio = "inherit", env = env })
 	if not result.ok then
-		fail(`{cmd[1]} failed with exit code {result.exitcode}`)
+		const hint = options and options.failureHint
+		fail(`{cmd[1]} failed with exit code {result.exitcode}{if hint then `\n{hint}` else ""}`)
 	end
 end

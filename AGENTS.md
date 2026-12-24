@@ -3,6 +3,7 @@
 ## Commands
 
 - `rokit install`: install the toolchain
+- `lute run rename "New Name"`: rename the project in `README.md`, `default.project.json`, `wally.toml` and `wally.lock`
 - `lute run check`: install packages if missing, then format check, lint, type check and build. Must pass before committing
 - `stylua src tests dev .lute`: format
 - `lute lint --auto-fix src tests dev .lute`: apply lint fixes

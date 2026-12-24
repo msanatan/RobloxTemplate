@@ -4,10 +4,28 @@ A starting point for Roblox games built from this repo with Rojo, Wally, Lute an
 
 ## Setup
 
+Create a repo with GitHub's **Use this template** button, clone it, then run the setup script from its folder.
+
+On Mac or Linux:
+
 ```bash
-rokit install
-lute run check
+./setup.sh "My Game"
 ```
+
+On Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1 "My Game"
+```
+
+Commit or stash any changes first. Setup installs Rokit and the tools, names the project, installs packages, creates
+`.env`, offers to install Rojo's Studio plugin, then commits and pushes the new name. Without a name it uses the
+repo's. Rokit asks you to trust each tool the first time.
+
+To change the name later, run `lute run rename "New Name"` and commit the result. This only changes the name inside
+the repo. The name players see is set on the experience in Creator Hub.
+
+After cloning a project that's already set up, run `rokit install` instead.
 
 `lute run check` installs packages on first run, then checks formatting, lints, type checks and builds
 `build/place.rbxl`. Open that file in Studio and run `rojo serve` to sync code while you work.
