@@ -1,6 +1,6 @@
 const ServerStorage = game:GetService("ServerStorage")
 
-const Jest = require("@DevPackages/Jest")
+const Jest = require("@game/ServerStorage/DevPackages/Jest")
 
 return function(): boolean
 	const root = ServerStorage.Tests

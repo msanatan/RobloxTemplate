@@ -3,8 +3,8 @@
 	so the casts are contained here.
 ]]
 
-const React = require("@Packages/React")
-const ReactRoblox = require("@Packages/ReactRoblox")
+const React = require("@game/ReplicatedStorage/Packages/React")
+const ReactRoblox = require("@game/ReplicatedStorage/Packages/ReactRoblox")
 
 const createElement = (React.createElement :: unknown) :: (component: unknown, props: unknown) -> React.Node
 

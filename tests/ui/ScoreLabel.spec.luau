@@ -1,6 +1,6 @@
-const JestGlobals = require("@DevPackages/JestGlobals")
-const ScoreLabel = require("@Client/ui/ScoreLabel")
-const render = require("@Tests/helpers/render")
+const JestGlobals = require("@game/ServerStorage/DevPackages/JestGlobals")
+const ScoreLabel = require("@game/StarterPlayer/StarterPlayerScripts/Client/ui/ScoreLabel")
+const render = require("@game/ServerStorage/Tests/helpers/render")
 
 const beforeEach = JestGlobals.beforeEach
 const afterEach = JestGlobals.afterEach

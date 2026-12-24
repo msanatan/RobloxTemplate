@@ -4,7 +4,7 @@
 	the mock scheduler on, and __DEV__ turns on React's development checks and warnings.
 ]]
 
-const ReactGlobals = require("@Packages/ReactGlobals")
+const ReactGlobals = require("@game/ReplicatedStorage/Packages/ReactGlobals")
 
 ReactGlobals.__DEV__ = true
 ReactGlobals.__ROACT_17_MOCK_SCHEDULER__ = true

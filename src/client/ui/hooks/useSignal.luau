@@ -1,4 +1,4 @@
-const React = require("@Packages/React")
+const React = require("@game/ReplicatedStorage/Packages/React")
 
 const function useSignal<T...>(signal: RBXScriptSignal<T...>, callback: (T...) -> ())
 	const latest = React.useRef(callback)

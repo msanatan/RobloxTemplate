@@ -1,8 +1,8 @@
 const Players = game:GetService("Players")
 
-const React = require("@Packages/React")
-const Remotes = require("@Shared/Remotes")
-const State = require("@Shared/State")
+const React = require("@game/ReplicatedStorage/Packages/React")
+const Remotes = require("@game/ReplicatedStorage/Shared/Remotes")
+const State = require("@game/ReplicatedStorage/Shared/State")
 const ScoreLabel = require("./ScoreLabel")
 const useAttribute = require("./hooks/useAttribute")
 

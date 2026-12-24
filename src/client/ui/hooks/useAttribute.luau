@@ -1,5 +1,5 @@
-const React = require("@Packages/React")
-const State = require("@Shared/State")
+const React = require("@game/ReplicatedStorage/Packages/React")
+const State = require("@game/ReplicatedStorage/Shared/State")
 
 const function useAttribute<T>(instance: Instance, attribute: State.Attribute<T>): T
 	const value, setValue = React.useState(attribute.get(instance))

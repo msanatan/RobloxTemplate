@@ -1,8 +1,8 @@
 const Players = game:GetService("Players")
 
-const React = require("@Packages/React")
-const ReactRoblox = require("@Packages/ReactRoblox")
-const Remotes = require("@Shared/Remotes")
+const React = require("@game/ReplicatedStorage/Packages/React")
+const ReactRoblox = require("@game/ReplicatedStorage/Packages/ReactRoblox")
+const Remotes = require("@game/ReplicatedStorage/Shared/Remotes")
 const App = require("@self/ui/App")
 
 const playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")

@@ -1,7 +1,7 @@
 const Players = game:GetService("Players")
 
-const Remotes = require("@Shared/Remotes")
-const State = require("@Shared/State")
+const Remotes = require("@game/ReplicatedStorage/Shared/Remotes")
+const State = require("@game/ReplicatedStorage/Shared/State")
 
 const function onPlayerAdded(player: Player)
 	State.Player.Score.set(player, 0)

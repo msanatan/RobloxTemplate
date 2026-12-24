@@ -1,4 +1,4 @@
-const React = require("@Packages/React")
+const React = require("@game/ReplicatedStorage/Packages/React")
 
 const function useChildren(instance: Instance): { Instance }
 	const children, setChildren = React.useState(instance:GetChildren())

@@ -1,4 +1,4 @@
-const React = require("@Packages/React")
+const React = require("@game/ReplicatedStorage/Packages/React")
 
 export type Props = {
 	score: number,

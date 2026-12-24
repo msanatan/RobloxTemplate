@@ -1,5 +1,5 @@
-const JestGlobals = require("@DevPackages/JestGlobals")
-const State = require("@Shared/State")
+const JestGlobals = require("@game/ServerStorage/DevPackages/JestGlobals")
+const State = require("@game/ReplicatedStorage/Shared/State")
 
 const describe = JestGlobals.describe
 const expect = JestGlobals.expect
