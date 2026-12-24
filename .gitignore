@@ -10,5 +10,6 @@ build/
 *.rbxlx.lock
 
 .env
+.env.dev
 
 .DS_Store

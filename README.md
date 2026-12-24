@@ -28,51 +28,57 @@ After cloning a project that's already set up, run `rokit install` instead.
 
 `lute run check` installs packages on first run, then checks formatting, lints, type checks and builds `build/place.rbxl`. Open that file in Studio and run `rojo serve` to sync code while you work.
 
-## Testing and publishing
+## Testing
 
-Tests and publishing use Open Cloud. Create three places (test, dev and prod; test and dev can be the same), then an API key owned by your user (not a group) with:
+Tests are for game rules and UI, and live in `tests/`. Run them in Studio after making changes, before you publish. Ask your agent to run them through the Roblox Studio MCP, or open `build/place.rbxl` and paste this in the command bar:
 
-- `universe-places:write` and `luau-execution-sessions:write` on the test place
-- `universe:publish` on the dev and prod places
-- `universe:write` on the dev and prod experiences, for `--restart`
-
-Copy `.env.example` to `.env` and fill it in, then:
-
-```bash
-lute run test
-lute run publish --target dev
+```lua
+require(game.ServerStorage.RunTests)()
 ```
 
-`publish` runs the check and the tests before uploading.
+Tests don't replace playing the game, so try gameplay and UI changes in Studio too, including at phone size.
 
-Running servers keep the version they started with, and new players can still be matched into them. Add
-`--restart` to restart servers that run an older version once the upload finishes, so everyone moves to the new one.
-Servers already on the new version are left alone. `--bleed-off <minutes>` (1 to 60) stops matchmaking into the old
-servers and gives players that long to leave before they close. Restarting needs `universe:write` on the
-experience and the `ROBLOX_DEV_UNIVERSE_ID` or `ROBLOX_PROD_UNIVERSE_ID` variable. A scheduled restart fires
-`DataModel.ServerRestartScheduled` on affected servers, which the game can use to warn players.
+## Publishing
+
+Create your game's experience in [Creator Hub](https://create.roblox.com), then an Open Cloud API key owned by you, not a group. Give it these permissions on the experience:
+
+- `universe:publish` to publish
+- `universe:write` to restart servers
+
+Fill in `.env` with the key, universe ID and place ID, then:
+
+```bash
+lute run publish
+```
+
+Publishing runs the check first, but not the tests.
+
+Servers that are already running stay on the old version. Add `--restart` to move everyone to the new one, and `--bleed-off 10` to give players 10 minutes to leave before the old servers close.
+
+### Optional: a dev copy
+
+To try changes before players get them, create a second experience, copy `.env.example` to `.env.dev` and fill it in. Then add `--dev`:
+
+```bash
+lute run publish --dev
+```
 
 ## CI
 
 - **Check** runs on every push and pull request.
-- **Test** and **Publish** are started by hand from the Actions tab. Set the `ROBLOX_API_KEY` secret and the
-  place and universe ID variables from `.env.example` in the repository settings. Publish restarts outdated
-  servers by default; untick **restart** to skip it, or set **bleed_off_minutes** to delay it. To require approval before publishing
-  to prod, add a protection rule to the `prod` environment.
+- **Publish** is started by hand from the Actions tab and uses your real game. In the repository settings, add `ROBLOX_API_KEY` as a secret, and `ROBLOX_UNIVERSE_ID` and `ROBLOX_PLACE_ID` as variables.
+- Publish restarts old servers by default. Untick **restart** to skip it, or set **bleed_off_minutes** to delay it.
+- To require approval before publishing, add a protection rule to the `production` environment.
 
 ## Module imports
 
-Use `require("@Packages/React")` for Wally packages and `require("@Shared/State")` for shared game code.
-Use relative paths for siblings (`./ScoreLabel`) and `@self` for children of an entry script (`@self/ui/App`).
-Tests can import `@DevPackages/JestGlobals`, `@Tests/helpers/render`, and modules under `@Client` or `@Server`.
-`@Client` points to the StarterPlayerScripts template. Use relative paths inside the running client to load its own copies.
+Start with `@game` for anything in another part of the game, such as `require("@game/ReplicatedStorage/Packages/React")` or `require("@game/ReplicatedStorage/Shared/State")`. Use relative paths for siblings (`./ScoreLabel`) and `@self` for children of an entry script (`@self/ui/App`).
 
-Keep the filesystem aliases in `.config.luau` and Roblox paths in `dev/aliases.luau` in sync.
-Rojo mounts the latter as a `.config` ModuleScript in each service or container that needs it.
+Custom aliases like `@Packages` work in the game, but Jest can't load them in Studio.
 
 ## Layout
 
 - `src/server`, `src/client`, `src/shared`: game code
 - `tests/`: Jest specs (`*.spec.luau`), with `tests/helpers/render.luau` for UI tests
-- `dev/`: test runners for Studio and Open Cloud
-- `.lute/`: the check, test and publish scripts
+- `dev/`: the test runner
+- `.lute/`: the setup, rename, check and publish scripts

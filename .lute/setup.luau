@@ -29,7 +29,7 @@ run(rename, {
 
 if not fs.exists(".env") then
 	fs.writeStringToFile(".env", fs.readFileToString(".env.example"))
-	print("Created .env. Fill it in before running the tests or publishing.")
+	print("Created .env. Fill it in before publishing.")
 end
 
 offerStudioPlugin()

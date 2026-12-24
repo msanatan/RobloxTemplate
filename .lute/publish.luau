@@ -1,44 +1,47 @@
 const net = require("@std/net")
 const process = require("@std/process")
-const env = require("./utils/env")
 const fail = require("./utils/fail")
+const loadEnv = require("./utils/env")
 const run = require("./utils/run")
 
-const USAGE = "Usage: lute run publish --target dev|prod [--restart [--bleed-off <minutes 1-60>]]"
-
-const TARGETS = {
-	dev = { place = "ROBLOX_DEV_PLACE_ID", universe = "ROBLOX_DEV_UNIVERSE_ID" },
-	prod = { place = "ROBLOX_PROD_PLACE_ID", universe = "ROBLOX_PROD_UNIVERSE_ID" },
-}
+const USAGE = "Usage: lute run publish [--dev] [--restart [--bleed-off <minutes 1-60>]]"
 
 const args = process.args
+local dev, restart = false, false
+local bleedOff: number? = nil
 
-const function option(name: string): string?
-	const index = table.find(args, name)
-	return if index then args[index + 1] else nil
+-- Unknown arguments fail, since ignoring a mistyped --dev would publish to the real game.
+local index = 2
+while index <= #args do
+	const arg = args[index]
+	if arg == "--dev" then
+		dev = true
+	elseif arg == "--restart" then
+		restart = true
+	elseif arg == "--bleed-off" then
+		index += 1
+		const minutes = tonumber(args[index] or "")
+		if minutes == nil or minutes < 1 or minutes > 60 or minutes // 1 ~= minutes then
+			return fail(USAGE)
+		end
+		bleedOff = minutes
+	else
+		return fail(USAGE)
+	end
+	index += 1
 end
-
-const target = option("--target")
-const variables = if target then TARGETS[target] else nil
-if variables == nil then
+if bleedOff and not restart then
 	return fail(USAGE)
 end
 
-const restart = table.find(args, "--restart") ~= nil
-const bleedOffArg = option("--bleed-off")
-const bleedOff = if bleedOffArg then tonumber(bleedOffArg) else nil
-if bleedOffArg and (not restart or bleedOff == nil or bleedOff < 1 or bleedOff > 60 or bleedOff // 1 ~= bleedOff) then
-	return fail(USAGE)
-end
-
+const env = loadEnv({ dev = dev })
 const apiKey = env.required("ROBLOX_API_KEY")
-const placeId = env.required(variables.place)
-const universeId = if restart then env.required(variables.universe) else nil
+const universeId = env.required("ROBLOX_UNIVERSE_ID")
+const placeId = env.required("ROBLOX_PLACE_ID")
 
 run({ "lute", "run", "check" })
-run({ "lute", "run", "test" })
 
-print(`Publishing to {target} (place {placeId})`)
+print(`Publishing to {if dev then "dev" else "production"} (place {placeId})`)
 run({
 	"rojo",
 	"upload",
@@ -49,7 +52,7 @@ run({
 	apiKey,
 }, { secrets = { apiKey } })
 
-if universeId then
+if restart then
 	const body = if bleedOff
 		then `\{"placeIds":[{placeId}],"bleedOffServers":true,"bleedOffDurationMinutes":{bleedOff}}`
 		else `\{"placeIds":[{placeId}]}`
