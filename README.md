@@ -1,12 +1,12 @@
 # RobloxTemplate
 
-A starting point for Roblox games built from this repo with Rojo, Wally, Lute and Jest.
+Template for making Roblox games with agents that actually scales. 
 
 ## Setup
 
 Create a repo with GitHub's **Use this template** button, clone it, then run the setup script from its folder.
 
-On Mac or Linux:
+On Mac:
 
 ```bash
 ./setup.sh "My Game"
@@ -18,28 +18,19 @@ On Windows:
 powershell -ExecutionPolicy Bypass -File setup.ps1 "My Game"
 ```
 
-Commit or stash any changes first. Setup installs Rokit and the tools, names the project, installs packages, creates
-`.env`, offers to install Rojo's Studio plugin, then commits and pushes the new name. Without a name it uses the
-repo's. Rokit asks you to trust each tool the first time.
+Commit or stash any changes first. Setup installs Rokit and the tools, names the project, installs packages, creates `.env`, offers to install Rojo's Studio plugin, then commits and pushes the new name. Without a name it uses the repo's. Rokit asks you to trust each tool the first time.
 
-To change the name later, run `lute run rename "New Name"` and commit the result. This only changes the name inside
-the repo. The name players see is set on the experience in Creator Hub.
+To change the name later, run `lute run rename "New Name"` and commit the result. This only changes the name inside the repo. The name players see is set on the experience in Creator Hub.
 
 After cloning a project that's already set up, run `rokit install` instead.
 
-`lute run check` installs packages on first run, then checks formatting, lints, type checks and builds
-`build/place.rbxl`. Open that file in Studio and run `rojo serve` to sync code while you work.
+## Working with repo
 
-## Editor
-
-VS Code suggests the Luau LSP and StyLua extensions (`.vscode/extensions.json`). Luau LSP shows type errors as you
-type. Lute has no editor extension, so lint findings come from tasks: run **Tasks: Run Build Task**
-(Cmd/Ctrl+Shift+B) for `lute lint`, or run the `lute run check` task, and findings show in the Problems tab.
+`lute run check` installs packages on first run, then checks formatting, lints, type checks and builds `build/place.rbxl`. Open that file in Studio and run `rojo serve` to sync code while you work.
 
 ## Testing and publishing
 
-Tests and publishing use Open Cloud. Create three places (test, dev and prod; test and dev can be the same),
-then an API key owned by your user (not a group) with:
+Tests and publishing use Open Cloud. Create three places (test, dev and prod; test and dev can be the same), then an API key owned by your user (not a group) with:
 
 - `universe-places:write` and `luau-execution-sessions:write` on the test place
 - `universe:publish` on the dev and prod places
