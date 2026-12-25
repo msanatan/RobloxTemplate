@@ -45,7 +45,7 @@ print(`Publishing to {if dev then "dev" else "production"} (place {placeId})`)
 run({
 	"rojo",
 	"upload",
-	"default.project.json",
+	"release.project.json",
 	"--asset-id",
 	placeId,
 	"--api-key",

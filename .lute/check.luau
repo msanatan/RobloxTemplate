@@ -4,7 +4,6 @@ const ensurePackages = require("./utils/packages")
 const fail = require("./utils/fail")
 const run = require("./utils/run")
 
-const ANALYZED = { "src", "tests", "dev/RunTests.luau" }
 const DEFINITIONS = "globalTypes.d.luau"
 
 const function fetchDefinitions()
@@ -24,6 +23,24 @@ const function fetchDefinitions()
 	fs.writeStringToFile(stamp, version)
 end
 
+const function analyze(project: string, sourcemap: string, paths: { string })
+	run({ "rojo", "sourcemap", project, "--output", sourcemap })
+	const command = {
+		"luau-lsp",
+		"analyze",
+		"--defs",
+		DEFINITIONS,
+		"--sourcemap",
+		sourcemap,
+		"--ignore",
+		"**/Packages/**",
+		"--ignore",
+		"**/DevPackages/**",
+	}
+	table.move(paths, 1, #paths, #command + 1, command)
+	run(command)
+end
+
 if not fs.exists("build") then
 	fs.createDirectory("build")
 end
@@ -34,20 +51,9 @@ run({ "lute", "lint", "src", "tests", "dev", ".lute" })
 run({ "lute", "check", ".lute" })
 
 fetchDefinitions()
-run({ "rojo", "sourcemap", "default.project.json", "--output", "sourcemap.json" })
-const analyze = {
-	"luau-lsp",
-	"analyze",
-	"--defs",
-	DEFINITIONS,
-	"--sourcemap",
-	"sourcemap.json",
-	"--ignore",
-	"**/Packages/**",
-	"--ignore",
-	"**/DevPackages/**",
-}
-table.move(ANALYZED, 1, #ANALYZED, #analyze + 1, analyze)
-run(analyze)
+analyze("default.project.json", "sourcemap.json", { "tests", "dev/RunTests.luau" })
+-- Checking src against the release project catches game code that requires test-only modules.
+analyze("release.project.json", "build/release-sourcemap.json", { "src" })
 
 run({ "rojo", "build", "default.project.json", "--output", "build/place.rbxl" })
+run({ "rojo", "build", "release.project.json", "--output", "build/release.rbxl" })

@@ -1,28 +1,9 @@
 {
   "name": "RobloxTemplate",
   "tree": {
-    "$className": "DataModel",
-    "ReplicatedStorage": {
-      "Shared": {
-        "$path": "src/shared"
-      },
-      "Packages": {
-        "$path": "Packages"
-      }
-    },
-    "ServerScriptService": {
-      "Server": {
-        "$path": "src/server"
-      }
-    },
-    "StarterPlayer": {
-      "StarterPlayerScripts": {
-        "Client": {
-          "$path": "src/client"
-        }
-      }
-    },
+    "$path": "release.project.json",
     "ServerStorage": {
+      "$className": "ServerStorage",
       "DevPackages": {
         "$path": "DevPackages"
       },
@@ -31,35 +12,6 @@
       },
       "RunTests": {
         "$path": "dev/RunTests.luau"
-      }
-    },
-    "Workspace": {
-      "$properties": {
-        "FilteringEnabled": true
-      },
-      "Baseplate": {
-        "$className": "Part",
-        "$properties": {
-          "Anchored": true,
-          "Locked": true,
-          "Size": [512, 20, 512],
-          "Position": [0, -10, 0],
-          "Material": "Grass",
-          "Color": [0.388, 0.627, 0.290]
-        }
-      },
-      "SpawnLocation": {
-        "$className": "SpawnLocation",
-        "$properties": {
-          "Anchored": true,
-          "Size": [12, 1, 12],
-          "Position": [0, 0.5, 0]
-        }
-      }
-    },
-    "SoundService": {
-      "$properties": {
-        "RespectFilteringEnabled": true
       }
     }
   }

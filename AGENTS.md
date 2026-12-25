@@ -27,4 +27,5 @@
 
 ## Place
 
+- `release.project.json` is the published game. `default.project.json` adds Jest and the tests on top for Studio, `rojo serve` and editors. Add anything the game needs to `release.project.json`; only test tooling goes in `default.project.json`
 - The place is built from this repo by Rojo; anything changed only in Studio is lost on the next build. Save world changes back into the repo
